@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tem_Rom Studio</title>
 
-    <meta name="description" content="Личная студия одного разработчика: мессенджеры, игры и железные самоделки. Всё делается на телефоне.">
+    <meta name="description" content="Личная студия одного разработчика: мессенджеры, нейросети и самоделки. Всё делается на телефоне.">
     <meta property="og:title" content="Tem_Rom Studio">
-    <meta property="og:description" content="Мессенджеры, игры и Arduino-проекты от одного разработчика.">
+    <meta property="og:description" content="Мессенджеры, нейросети и игры от одного разработчика.">
     <meta property="og:type" content="website">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 
@@ -15,15 +15,12 @@
 
     <style>
         :root {
-            --bg: #0b0c10;
-            --card-bg: #13151c;
-            --card-hover: #181b24;
+            --bg: #070b14;
+            --card-bg: #0e1522;
+            --card-hover: #131c2e;
             --text-main: #ffffff;
-            --text-muted: #9aa3b8;
-            --accent-blue: #38bdf8;
-            --accent-purple: #a855f7;
-            --accent-pink: #ec4899;
-            --accent-gradient: linear-gradient(90deg, #4da6ff, #b84dff, #ff4da6);
+            --text-muted: #8b96b0;
+            --gold: #f5c542;
             --border-color: rgba(255, 255, 255, 0.08);
         }
 
@@ -46,7 +43,7 @@
             line-height: 1.5;
         }
 
-        /* ==== ЭКРАН ЗАГРУЗКИ ==== */
+        /* ==== СПЛЭШ ==== */
         .splash {
             position: fixed;
             inset: 0;
@@ -97,7 +94,7 @@
             background: #7c6cff;
             margin-top: 26px;
             box-shadow: 0 0 18px #7c6cff, 0 0 35px rgba(124, 108, 255, 0.7);
-            animation: pulse 1.3s ease-in-out infinite;
+            animation: pulse 1.3s infinite ease-in-out;
         }
 
         @keyframes pulse {
@@ -105,13 +102,10 @@
             50% { transform: scale(1.4); opacity: 1; }
         }
 
-        /* ==== ЗВЕЗДНЫЙ ФОН ==== */
+        /* ==== ЗВЁЗДЫ ==== */
         .stars {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             pointer-events: none;
             z-index: 0;
             background-image: 
@@ -124,7 +118,7 @@
                 radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,0.7) 50%, transparent 100%),
                 radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.4) 50%, transparent 100%);
             background-size: 300px 300px;
-            opacity: 0.8;
+            opacity: 0.7;
         }
 
         .container {
@@ -135,7 +129,7 @@
             z-index: 1;
         }
 
-        /* Шапка */
+        /* ==== ШАПКА ==== */
         header {
             display: flex;
             justify-content: space-between;
@@ -144,56 +138,65 @@
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
-            background: rgba(11, 12, 16, 0.9);
+            background: rgba(7, 11, 20, 0.92);
             backdrop-filter: blur(10px);
             z-index: 10;
             gap: 8px;
         }
 
         .logo {
-            font-weight: 700;
-            font-size: 15px;
-            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            color: #fff;
             white-space: nowrap;
         }
 
+        .logo-star {
+            color: var(--gold);
+            font-size: 20px;
+            filter: drop-shadow(0 0 6px rgba(245, 197, 66, 0.6));
+        }
+
         .logo span {
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--gold);
         }
 
         nav {
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
 
         nav a {
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 500;
             transition: color 0.2s;
             white-space: nowrap;
         }
 
         nav a:hover {
-            color: #fff;
+            color: var(--gold);
         }
 
+        /* ==== HERO ==== */
         .hero {
             text-align: center;
-            padding: 36px 0 20px;
+            padding: 30px 0 20px;
         }
 
         .hero-logo {
-            width: 170px;
-            height: 170px;
+            width: 200px;
+            height: 200px;
             margin: 0 auto 16px;
             display: flex;
             justify-content: center;
             align-items: center;
-            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.35));
+            filter: drop-shadow(0 0 25px rgba(168, 85, 247, 0.4));
         }
 
         .hero-logo svg {
@@ -209,9 +212,7 @@
         }
 
         .hero h1 span {
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--gold);
         }
 
         .hero p {
@@ -230,9 +231,9 @@
         }
 
         .btn {
-            padding: 13px 22px;
-            border-radius: 30px;
-            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-weight: 700;
             font-size: 14px;
             text-decoration: none;
             transition: transform 0.15s, opacity 0.15s;
@@ -248,32 +249,37 @@
         }
 
         .btn-primary {
-            background: var(--accent-gradient);
-            color: #fff;
-            box-shadow: 0 4px 16px rgba(184, 77, 255, 0.25);
+            background: var(--gold);
+            color: #0b0c10;
+            box-shadow: 0 4px 18px rgba(245, 197, 66, 0.25);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
+            background: transparent;
             color: #fff;
-            border: 1px solid var(--border-color);
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
 
+        /* ==== ЗАГОЛОВКИ ==== */
         .section-header {
             margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-header .star {
+            color: var(--gold);
+            font-size: 20px;
+            filter: drop-shadow(0 0 6px rgba(245, 197, 66, 0.6));
         }
 
         .section-header h2 {
             font-size: 24px;
             font-weight: 800;
-            margin-bottom: 6px;
         }
 
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
+        /* ==== КАРТОЧКИ ПРОЕКТОВ ==== */
         .projects-grid {
             display: flex;
             flex-direction: column;
@@ -283,55 +289,68 @@
 
         .card {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
             padding: 20px;
-            position: relative;
-            overflow: hidden;
-            transition: background 0.2s;
+            transition: background 0.2s, border-color 0.2s;
         }
 
         .card:hover {
             background: var(--card-hover);
+            border-color: rgba(245, 197, 66, 0.2);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
         .project-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 16px;
-            background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.12) 60%, #0b0c10 100%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 0 16px rgba(168, 85, 247, 0.3);
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 16px;
-            position: relative;
+            filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));
         }
 
         .project-icon svg {
-            width: 32px;
-            height: 32px;
-            stroke-width: 2.4;
+            width: 48px;
+            height: 48px;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
-        .project-icon.astuino svg {
-            stroke: var(--accent-blue);
-            filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.9));
+        .icon-nodetalk {
+            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.6));
         }
-        .project-icon.nodetalk svg {
-            stroke: var(--accent-pink);
-            filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.9));
+        .icon-nodetalk .g1 { stop-color: #38bdf8; }
+        .icon-nodetalk .g2 { stop-color: #a855f7; }
+        .icon-nodetalk .g3 { stop-color: #ec4899; }
+
+        .icon-astuino {
+            filter: drop-shadow(0 0 10px rgba(236, 72, 153, 0.6));
         }
-        .project-icon.games svg {
-            stroke: var(--accent-purple);
-            filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.9));
+        .icon-astuino .g1 { stop-color: #38bdf8; }
+        .icon-astuino .g2 { stop-color: #a855f7; }
+        .icon-astuino .g3 { stop-color: #ec4899; }
+
+        .icon-games {
+            filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.6));
         }
+        .icon-games .g1 { stop-color: #38bdf8; }
+        .icon-games .g2 { stop-color: #22d3ee; }
+        .icon-games .g3 { stop-color: #a855f7; }
 
         .card h3 {
             font-size: 20px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin: 0;
         }
 
         .card p {
@@ -341,21 +360,7 @@
             line-height: 1.5;
         }
 
-        .btn-disabled {
-            background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            border: 1px dashed rgba(255, 255, 255, 0.2);
-            padding: 10px 18px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: not-allowed;
-            margin-top: 14px;
-        }
-
+        /* ==== ОБНОВЛЕНИЯ ==== */
         .updates-list {
             display: flex;
             flex-direction: column;
@@ -400,21 +405,21 @@
         }
 
         .badge-new {
-            background: rgba(236, 72, 153, 0.2);
-            color: #f9a8d4;
-            border: 1px solid rgba(236, 72, 153, 0.45);
+            background: rgba(245, 197, 66, 0.18);
+            color: var(--gold);
+            border: 1px solid rgba(245, 197, 66, 0.4);
         }
 
         .badge-update {
-            background: rgba(56, 189, 248, 0.2);
+            background: rgba(56, 189, 248, 0.18);
             color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.4);
         }
 
         .badge-plan {
-            background: rgba(168, 85, 247, 0.2);
+            background: rgba(168, 85, 247, 0.18);
             color: #d8b4fe;
-            border: 1px solid rgba(168, 85, 247, 0.45);
+            border: 1px solid rgba(168, 85, 247, 0.4);
         }
 
         .update-card p {
@@ -423,6 +428,7 @@
             line-height: 1.5;
         }
 
+        /* ==== КОНТАКТЫ ==== */
         .contacts-section {
             margin-bottom: 40px;
             padding-top: 20px;
@@ -458,10 +464,11 @@
         }
 
         .contact-item .arrow {
-            color: var(--text-muted);
+            color: var(--gold);
             font-size: 16px;
         }
 
+        /* ==== ФУТЕР ==== */
         footer {
             text-align: center;
             padding: 24px 0 10px;
@@ -499,7 +506,7 @@
 
 <div class="container">
     <header>
-        <div class="logo">Tem_<span>Rom</span> Studio</div>
+        <div class="logo"><span class="logo-star">✦</span> TEM_<span>ROM</span></div>
         <nav>
             <a href="#projects">Проекты</a>
             <a href="#updates">Обновления</a>
@@ -537,65 +544,92 @@
         </div>
 
         <h1>Tem_<span>Rom</span> Studio</h1>
-        <p>Личная студия одного разработчика: мессенджеры, игры и железные самоделки. Всё делается на телефоне — и всё работает в браузере или скачивается отсюда.</p>
+        <p>Личная студия одного разработчика: мессенджеры, нейросети и самоделки. Всё делается на телефоне.</p>
 
         <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">Смотреть проекты</a>
+            <a href="#projects" class="btn btn-primary">Мои проекты</a>
             <a href="#updates" class="btn btn-secondary">Что нового</a>
         </div>
     </section>
 
     <section id="projects">
         <div class="section-header">
+            <span class="star">✦</span>
             <h2>Проекты</h2>
-            <p>Что я делаю и над чем работаю.</p>
         </div>
 
         <div class="projects-grid">
-            <!-- Astuino -->
-            <div class="card">
-                <div class="project-icon astuino">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                    </svg>
-                </div>
-                <h3>Astuino</h3>
-                <p>Проекты на Arduino Uno: светофор, часы, робот. Схемы, код и APK-приложение.</p>
-            </div>
-
             <!-- NodeTalk -->
             <div class="card">
-                <div class="project-icon nodetalk">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-                        <circle cx="9" cy="12" r="1" fill="#ec4899" stroke="none"/>
-                        <circle cx="12" cy="12" r="1" fill="#ec4899" stroke="none"/>
-                        <circle cx="15" cy="12" r="1" fill="#ec4899" stroke="none"/>
-                    </svg>
+                <div class="card-top">
+                    <div class="project-icon icon-nodetalk">
+                        <svg viewBox="0 0 48 48">
+                            <defs>
+                                <linearGradient id="ntGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" class="g1"/>
+                                    <stop offset="50%" class="g2"/>
+                                    <stop offset="100%" class="g3"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M10 10h28a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H22l-8 6v-6h-4a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" stroke="url(#ntGrad)"/>
+                            <circle cx="18" cy="22" r="2" fill="#38bdf8"/>
+                            <circle cx="24" cy="22" r="2" fill="#a855f7"/>
+                            <circle cx="30" cy="22" r="2" fill="#ec4899"/>
+                        </svg>
+                    </div>
+                    <h3>NodeTalk</h3>
                 </div>
-                <h3>NodeTalk</h3>
-                <p>Мессенджер с чатом и звонками. Свежая сборка — скачивай и ставь.</p>
+                <p>Мессенджер с чатом и голосовыми звонками через WebRTC.</p>
+            </div>
+
+            <!-- Astuino -->
+            <div class="card">
+                <div class="card-top">
+                    <div class="project-icon icon-astuino">
+                        <svg viewBox="0 0 48 48">
+                            <defs>
+                                <linearGradient id="asGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" class="g1"/>
+                                    <stop offset="50%" class="g2"/>
+                                    <stop offset="100%" class="g3"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M24 6l6 12 13 2-9.5 9.5L36 43l-12-6.5L12 43l2.5-13.5L5 20l13-2 6-12z" stroke="url(#asGrad)"/>
+                        </svg>
+                    </div>
+                    <h3>Astuino</h3>
+                </div>
+                <p>Нейросеть, которая работает прямо с телефона.</p>
             </div>
 
             <!-- 3D-игры -->
             <div class="card">
-                <div class="project-icon games">
-                    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 12h4m-2-2v4m7-1h.01M17 10h.01"/>
-                        <path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59c-.08.76-.18 1.53-.2 2.29a35.4 35.4 0 0 0 .32 4.74c.18 1.5.5 3.38 2.58 3.38 1.64 0 2.3-1.2 2.83-2.15.33-.58.63-1.13 1.45-1.13h6.64c.82 0 1.12.55 1.45 1.13.53.95 1.19 2.15 2.83 2.15 2.08 0 2.4-1.88 2.58-3.38.15-1.25.25-2.55.32-4.74-.02-.76-.12-1.53-.2-2.29A4 4 0 0 0 17.32 5z"/>
-                    </svg>
+                <div class="card-top">
+                    <div class="project-icon icon-games">
+                        <svg viewBox="0 0 48 48">
+                            <defs>
+                                <linearGradient id="gmGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" class="g1"/>
+                                    <stop offset="50%" class="g2"/>
+                                    <stop offset="100%" class="g3"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M24 10l14 8v12l-14 8-14-8V18l14-8z" stroke="url(#gmGrad)"/>
+                            <path d="M24 10v12l14 8M24 22L10 30" stroke="url(#gmGrad)" opacity="0.7"/>
+                            <circle cx="24" cy="22" r="2" fill="#f5c542"/>
+                        </svg>
+                    </div>
+                    <h3>3D-игры</h3>
                 </div>
-                <h3>3D-игры</h3>
-                <p>Трёхмерные игры, собранные прямо на телефоне. Скоро открою раздел с запуском.</p>
-                <span class="btn-disabled">В разработке</span>
+                <p>Игры, которые я собираю прямо на телефоне.</p>
             </div>
         </div>
     </section>
 
     <section id="updates">
         <div class="section-header">
+            <span class="star">✦</span>
             <h2>Обновления</h2>
-            <p>Что я делаю и что нового появилось.</p>
         </div>
 
         <div class="updates-list">
@@ -623,7 +657,7 @@
                     <h3>Astuino запущен</h3>
                     <span class="badge badge-update">ОБНОВЛЕНИЕ</span>
                 </div>
-                <p>Сайт студии Astuino открыт: проекты на Arduino, схемы и описание приложения.</p>
+                <p>Нейросеть Astuino стала доступна — работает прямо с телефона.</p>
             </div>
 
             <div class="update-card">
@@ -639,8 +673,8 @@
 
     <section id="contacts" class="contacts-section">
         <div class="section-header">
+            <span class="star">✦</span>
             <h2>Контакты</h2>
-            <p>Связаться со мной или следить за проектами.</p>
         </div>
 
         <div class="contacts-grid">
